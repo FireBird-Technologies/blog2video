@@ -430,15 +430,16 @@ def _scrape_with_firecrawl(url: str) -> tuple[str, list[str], list[dict]]:
     """
     app = Firecrawl(api_key=settings.FIRECRAWL_API_KEY)
 
-    # Firecrawl v4 returns a Document object with attributes, not a dict.
+    # Firecrawl SDK v4 (API v2) returns a Document object with attributes, not a dict.
     doc = app.scrape(url, formats=["markdown", "html"])
 
     markdown_text = (getattr(doc, "markdown", None) or "").strip()
     html_content = (getattr(doc, "html", None) or "").strip()
     metadata = getattr(doc, "metadata", None) or {}
     # metadata may be a dict or an object — normalise to dict
+    # v2 returns a DocumentMetadata pydantic model with snake_case fields.
     if not isinstance(metadata, dict):
-        metadata = metadata.__dict__ if hasattr(metadata, "__dict__") else {}
+        metadata = metadata.model_dump() if hasattr(metadata, "model_dump") else {}
 
     # --- Extract text ---
     # Prefer markdown (cleaner), fall back to HTML→text
@@ -473,7 +474,7 @@ def _scrape_with_firecrawl(url: str) -> tuple[str, list[str], list[dict]]:
             seen.add(img_url)
 
     # OG image / hero from metadata
-    og = metadata.get("ogImage") or metadata.get("og:image")
+    og = metadata.get("og_image") or metadata.get("ogImage")
     if og:
         _add(og if isinstance(og, str) else (og.get("url", "") if isinstance(og, dict) else str(og)))
 
