@@ -292,8 +292,9 @@ def scrape_for_theme(url: str) -> ScrapedThemeData:
     # Prefer rawHtml for CSS + logo discovery; fall back to cleaned html.
     style_source_html = raw_html or html_content
     metadata = getattr(doc, "metadata", None) or {}
+    # v2 returns a DocumentMetadata pydantic model with snake_case fields.
     if not isinstance(metadata, dict):
-        metadata = metadata.__dict__ if hasattr(metadata, "__dict__") else {}
+        metadata = metadata.model_dump() if hasattr(metadata, "model_dump") else {}
 
     if not html_content and not markdown_text:
         logger.warning("Firecrawl returned no HTML or markdown for %s", url)
@@ -301,8 +302,8 @@ def scrape_for_theme(url: str) -> ScrapedThemeData:
 
     # Extract OG image from metadata
     og_image = str(
-        metadata.get("ogImage", "")
-        or metadata.get("og:image", "")
+        metadata.get("og_image", "")
+        or metadata.get("ogImage", "")
         or ""
     )
 
@@ -322,7 +323,7 @@ def scrape_for_theme(url: str) -> ScrapedThemeData:
         html=html_with_css[:_MAX_HTML_CHARS],
         markdown=markdown_text[:_MAX_MARKDOWN_CHARS],
         title=str(metadata.get("title", "") or ""),
-        description=str(metadata.get("description", "") or metadata.get("ogDescription", "") or ""),
+        description=str(metadata.get("description", "") or metadata.get("og_description", "") or ""),
         logo_urls=logo_urls,
         og_image=og_image,
         screenshot_url="",
