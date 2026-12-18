@@ -16,6 +16,13 @@ interface TopicCluster {
 
 const clusters: TopicCluster[] = [
   {
+    id: "local-business",
+    name: "Video for local businesses",
+    hubPath: "/blogs/video-marketing-for-small-business",
+    hubLabel: "Video marketing for small business",
+    match: /^(video-marketing-for-|plumbing-|construction-)/,
+  },
+  {
     id: "stickman",
     name: "Stickman films & explainers",
     hubPath: "/templates/stickman_2",

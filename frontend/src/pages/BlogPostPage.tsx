@@ -430,22 +430,24 @@ export default function BlogPostPage() {
               </nav>
             )}
 
-            <section className="mt-14 rounded-2xl border border-gray-200 bg-gray-50/70 p-6">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-purple-600">
-                Distribution Plan
-              </p>
-              <div className="space-y-4">
-                {post.distributionPlan.map((asset) => (
-                  <div key={`${asset.channel}-${asset.title}`} className="rounded-xl bg-white p-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-400">
-                      {asset.channel}
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-gray-900">{asset.title}</p>
-                    <p className="mt-1 text-sm text-gray-600">{asset.angle}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
+            {post.distributionPlan.length > 0 && (
+              <section className="mt-14 rounded-2xl border border-gray-200 bg-gray-50/70 p-6">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-purple-600">
+                  Distribution Plan
+                </p>
+                <div className="space-y-4">
+                  {post.distributionPlan.map((asset) => (
+                    <div key={`${asset.channel}-${asset.title}`} className="rounded-xl bg-white p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-400">
+                        {asset.channel}
+                      </p>
+                      <p className="mt-1 text-sm font-semibold text-gray-900">{asset.title}</p>
+                      <p className="mt-1 text-sm text-gray-600">{asset.angle}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <section className="mt-14">
               <h2 className="text-2xl font-semibold text-gray-900">FAQs</h2>

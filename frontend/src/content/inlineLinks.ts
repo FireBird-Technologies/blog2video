@@ -42,6 +42,12 @@ const rules: InlineLinkRule[] = [
   { path: "/for-technical-writers", phrases: ["technical writers", "documentation teams"] },
   { path: "/for-researchers", phrases: ["researchers", "research papers"] },
 
+  // Local businesses
+  { path: "/blogs/plumbing-marketing-ideas", phrases: ["plumbing and hvac companies", "plumbing companies", "hvac companies"] },
+  { path: "/blogs/video-marketing-for-healthcare", phrases: ["healthcare practices", "patient education", "clinics"] },
+  { path: "/blogs/construction-marketing-ideas", phrases: ["construction companies", "construction company", "remodelers"] },
+  { path: "/blogs/video-marketing-for-small-business", phrases: ["small businesses", "local businesses", "local business"] },
+
   // Guides and pillar posts
   { path: "/blogs/how-to-turn-a-blog-post-into-a-video", phrases: ["turn a blog post into a video", "blog post into a video", "blog posts into videos"] },
   { path: "/blogs/how-to-repurpose-blog-content-into-videos", phrases: ["repurpose blog content", "repurposing blog content", "repurpose your blog"] },

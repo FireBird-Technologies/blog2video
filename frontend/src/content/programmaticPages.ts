@@ -589,7 +589,7 @@ const seeds: ProgrammaticSeed[] = [
         ],
       },
     ],
-    relatedPaths: ["/blog-to-video", "/templates/geometric-explainer", "/custom-branded-video-templates"],
+    relatedPaths: ["/blogs/video-marketing-for-healthcare", "/blog-to-video", "/templates/geometric-explainer", "/custom-branded-video-templates"],
   },
   {
     path: "/convert-finance-blog-to-video",

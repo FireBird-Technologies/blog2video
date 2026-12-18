@@ -1,3 +1,4 @@
+import { LITE_MONTHLY_PRICE, PER_VIDEO_CASUAL_PRICE } from "./pricingContent";
 import type { BlogPost } from "./seoTypes";
 
 function faq(primary: string, variant: string) {
@@ -16,6 +17,545 @@ function faq(primary: string, variant: string) {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "video-marketing-for-small-business",
+    title: "Video Marketing for Small Business: Start With Your Blog",
+    description:
+      "A video marketing plan for small and local businesses: which videos to make first, where to post them, what they cost, and how to reuse your blog posts.",
+    category: "Local Business",
+    heroImage: "/blog/blog-cover-video-marketing-for-small-business.png",
+    heroImageAlt: "Cover reading: Your blog already has the script. Video marketing for small business.",
+    publishedAt: "2026-12-19",
+    readTime: "7 min read",
+    heroEyebrow: "Local Business",
+    heroTitle: "Video marketing for small business: start with the blog you already have",
+    heroDescription:
+      "Most small businesses do not have a video problem. They have a script problem, and the scripts are already sitting on their blog. Here is how to use them.",
+    primaryKeyword: "video marketing for small business",
+    keywordVariant: "small business video marketing",
+    relatedPaths: [
+      "/blogs/plumbing-marketing-ideas",
+      "/blogs/video-marketing-for-healthcare",
+      "/blogs/construction-marketing-ideas",
+      "/blog-to-video",
+      "/pricing",
+    ],
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "The simplest way to start video marketing for a small business is to take the five questions customers ask most, answer each one in a video of about a minute, and post it on your website, YouTube and Facebook. If you already have blog posts that answer those questions, you have the scripts. You only need to change the format.",
+          "That is a much smaller project than most owners picture. You do not need a studio, a presenter or a content calendar with ninety rows. You need answers, and you have been giving them over the phone for years.",
+        ],
+      },
+      {
+        heading: "Why video stalls at most small businesses",
+        paragraphs: [
+          "The usual options are all awkward. Hiring an editor is slow and costs money on every video. Filming yourself takes time you do not have, and plenty of good tradespeople and clinicians hate being on camera. Prompt-based AI tools are quick, but they invent footage, and a local business cannot afford a clip of a worker with six fingers standing in a building that does not exist.",
+          "Meanwhile the blog keeps growing. Posts like \"5 signs your water heater is failing\" or \"How long does a kitchen remodel take?\" help people find you on Google, then ask them to read a thousand words on a phone. Some will. Others would rather watch, and right now you have nothing for them.",
+        ],
+      },
+      {
+        heading: "Five videos to make first",
+        paragraphs: [
+          "Skip the company introduction. Nobody searches for it. Start with the videos that answer a question somebody has just before they call.",
+        ],
+        bullets: [
+          "The symptom video: \"Why is my water pressure low?\" or \"Is this crack in my wall serious?\" The viewer has a problem today.",
+          "The cost video: explain what moves the price up or down. You can be useful without publishing a fixed quote.",
+          "The first visit video: what happens, how long it takes, what to bring or clear out of the way.",
+          "The timeline video: the stages of a job and where delays usually come from.",
+          "The do it yourself or call someone video: be honest about which jobs people can handle. It is the fastest way to earn trust for the ones they cannot.",
+        ],
+      },
+      {
+        heading: "How to turn a blog post into a video",
+        paragraphs: [
+          "Pick a post that answers one question. If it answers four, split it first, because a video that covers one thing well is easier to title and easier to finish watching.",
+          "Paste the link into Blog2Video. It writes a script from your post, adds a natural-sounding voiceover, and builds scenes from your own text, images and key points. The layout comes from a designed template, not from generated footage, so the second video looks like it came from the same business as the first.",
+          "Then read the script before you publish it. Check prices, service areas and anything seasonal, and put your phone number or booking link in the final scene. Any scene can be edited on its own, so a wrong number is a quick fix.",
+        ],
+        ctaPath: "/blog-to-video",
+        ctaLabel: "Turn a blog post into a video",
+      },
+      {
+        heading: "Where to post small business videos",
+        paragraphs: [
+          "Each video should go to more than one place, because each place catches a different person. Use a landscape version for your website and YouTube, and a portrait version for Shorts, Reels and TikTok.",
+        ],
+        bullets: [
+          "The original blog post: put the video near the top, so visitors can choose to watch or read.",
+          "YouTube: title it with the question exactly as a customer would say it. It is a search engine, so old videos keep working.",
+          "Facebook and Instagram: where local groups and neighbors share recommendations.",
+          "Google Business Profile: short clips can sit beside your photos and reviews. Check Google's current length and size limits before you upload.",
+          "Email and text: send the relevant video when a customer asks that question. This is the use most businesses forget.",
+        ],
+      },
+      {
+        heading: "A one-post-a-week plan",
+        paragraphs: [
+          "You can fill a week from one post. On Monday, publish the post with the full video embedded. On Tuesday, upload the same video to YouTube. On Wednesday, post a portrait version. On Thursday, share one tip from it as a still image or a short text post. On Friday, send it to any open leads who asked about that topic.",
+          "Do that for a month and you have four answered questions, each in four or five places. That is a better return than one expensive brand film, and it does not depend on you having a spare afternoon.",
+        ],
+      },
+      {
+        heading: "What small business video marketing costs",
+        paragraphs: [
+          "Filming with a crew or paying a freelancer per video can make sense for a flagship piece, such as a customer story or a walk through your showroom. It rarely makes sense for a one-minute answer to a common question.",
+          `For those, the price per video is what matters. Blog2Video includes one free video with no credit card. After that you can pay $${PER_VIDEO_CASUAL_PRICE.toFixed(2)} per video, or take the Lite plan at $${LITE_MONTHLY_PRICE} a month for 10 videos, which covers a post a week with room for portrait versions.`,
+        ],
+        ctaPath: "/pricing",
+        ctaLabel: "See current pricing",
+      },
+      {
+        heading: "How to tell if it is working",
+        paragraphs: [
+          "Ignore view counts for the first few months. A video with 80 views in your service area can be worth more than one with 8,000 views from everywhere else. Ask every new caller how they found you, and write the answer down. Watch calls and form fills from pages that now have a video, and compare them with the same pages before.",
+          "If one topic brings in calls, make three more videos around it. If a topic gets nothing after a couple of months, drop it and move to the next question on your list.",
+        ],
+      },
+      {
+        heading: "Guides for your industry",
+        paragraphs: [
+          "The questions change with the trade, and so do the risks. We wrote separate guides for three local industries: plumbing and HVAC companies, where the job is urgent and the call is the goal; healthcare practices, where privacy and accuracy come first; and construction companies, where the video has to work alongside a quote.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Is video marketing worth it for a small business?",
+        answer:
+          "It is worth it when the videos answer questions customers already ask and the cost per video is low. Start with five question-and-answer videos, put them on your website and YouTube, and track calls before you spend more.",
+      },
+      {
+        question: "How much does video marketing cost for a small business?",
+        answer:
+          `It ranges from almost nothing, if you film on a phone, to a large budget for a production crew. Turning an existing blog post into a video with Blog2Video starts with one free video, then $${PER_VIDEO_CASUAL_PRICE.toFixed(2)} per video or $${LITE_MONTHLY_PRICE} a month for 10.`,
+      },
+      {
+        question: "Do I have to be on camera?",
+        answer:
+          "No. A narrated video built from your text, photos and key points does not need a presenter. If you are comfortable on camera, mix in a few personal clips for customer stories and introductions.",
+      },
+      {
+        question: "How long should a small business video be?",
+        answer:
+          "Long enough to answer one question. For social media, aim for under a minute. For YouTube or your own website, two to three minutes is fine if every part is useful.",
+      },
+      {
+        question: "What if my business does not have a blog?",
+        answer:
+          "Write down the answer to one customer question in 300 to 500 words, the way you would explain it on the phone. That gives you a page for Google and a script for the video.",
+      },
+    ],
+    distributionPlan: [],
+  },
+  {
+    slug: "plumbing-marketing-ideas",
+    title: "Plumbing Marketing Ideas: Get Calls From Your Blog (+ HVAC)",
+    description:
+      "Plumbing and HVAC marketing ideas built on video: which blog posts to turn into Shorts and Facebook videos, what to say, and when to publish by season.",
+    category: "Local Business",
+    heroImage: "/blog/blog-cover-plumbing-marketing-ideas.png",
+    heroImageAlt: "Cover reading: Turn how-to posts into booked jobs. Plumbing and HVAC marketing ideas.",
+    publishedAt: "2026-12-19",
+    readTime: "8 min read",
+    heroEyebrow: "Plumbing & HVAC",
+    heroTitle: "Plumbing marketing ideas that turn how-to posts into calls",
+    heroDescription:
+      "People look for a plumber or an HVAC tech when something is leaking, freezing or making a noise. These ideas put your answer in front of them in the format they are most likely to finish.",
+    primaryKeyword: "plumbing marketing ideas",
+    keywordVariant: "plumber marketing ideas",
+    relatedPaths: [
+      "/blogs/video-marketing-for-small-business",
+      "/blogs/construction-marketing-ideas",
+      "/blog-to-shorts",
+      "/blog-to-youtube-video",
+    ],
+    sections: [
+      {
+        heading: "The idea that beats most of the others",
+        paragraphs: [
+          "The best plumbing marketing idea for a small company is to answer the question a homeowner has in the ten minutes before they call someone. Write the answer once as a blog post, turn it into a short video, and make the last line your phone number and service area.",
+          "It works because plumbing is bought under pressure. Somebody with water on the floor is not comparing brands. They want to know how bad it is, what to do right now, and who can come. The company that answers the first two questions is in a good position to be the answer to the third.",
+        ],
+      },
+      {
+        heading: "Eight plumbing topics to turn into videos",
+        paragraphs: [
+          "Check your blog first, because you may have half of these already. Each one is a single question with a clear point where a homeowner should stop and call.",
+        ],
+        bullets: [
+          "How to shut off your main water valve. The most useful video you can make, and worth saving on a phone.",
+          "How to fix a running toilet. Usually the flapper or the fill valve, and a fair job to hand to a homeowner.",
+          "5 signs your water heater is failing: age, rusty water, rumbling, leaks around the tank, and water that never gets hot enough.",
+          "Why is my water pressure low? One tap points to a local blockage. The whole house points to something bigger.",
+          "What not to pour down the kitchen sink, and what to do if you already did.",
+          "What to do in the first ten minutes of a burst pipe.",
+          "Repair or replace: how to decide on an old water heater.",
+          "When to call a pro: sewage smells, several slow drains at once, or any gas smell, which means leaving the house and calling the gas company first.",
+        ],
+      },
+      {
+        heading: "HVAC marketing ideas, by season",
+        paragraphs: [
+          "HVAC demand moves with the weather, so the best HVAC marketing ideas are mostly about timing. Publish a few weeks before people need the answer, because a post or video needs time to be found.",
+        ],
+        bullets: [
+          "Early spring: what an AC tune-up includes, and how to change a filter.",
+          "Summer: why the AC is running but not cooling, and why ice on the unit means switching it off.",
+          "Early fall: furnace checks before the first cold week, and testing carbon monoxide alarms.",
+          "Winter: why the heat pump is blowing cool air, and what defrost mode looks like.",
+          "Any time: repair or replace, what size system a house needs, and what a maintenance plan covers.",
+        ],
+      },
+      {
+        heading: "A simple script for a 45-second video",
+        paragraphs: [
+          "Most plumbing videos fail in the first few seconds because they open with a logo. Open with the problem, and keep the rest in this order.",
+        ],
+        bullets: [
+          "The problem, in the customer's words: \"Your toilet keeps running after you flush.\"",
+          "The likely cause, in one sentence: \"The usual cause is a worn flapper or a fill valve that will not shut.\" Use your own experience here, not a statistic you found online.",
+          "The safe first step: \"Turn the valve behind the toilet clockwise to stop the water.\"",
+          "The line where they should call: \"If the water is coming from the base, stop using it and call a plumber.\"",
+          "Your name, town and phone number, on screen and spoken.",
+        ],
+      },
+      {
+        heading: "Make the video without filming a job",
+        paragraphs: [
+          "Filming on site sounds easy until you are under a sink with one clean hand. The quicker route is to start from the written post. Paste the link into Blog2Video and it writes the script, adds the voiceover and lays out your steps, photos and warnings as clean scenes.",
+          "It does not use AI-generated footage, and in this trade that matters. Invented clips get the details wrong, and homeowners and other plumbers notice fittings that could not exist. Your own photos of real jobs are more convincing, so add those to the post before you convert it. Ask the customer first, and keep house numbers and faces out of the shot.",
+        ],
+        ctaPath: "/blog-to-shorts",
+        ctaLabel: "Turn a how-to post into a Short",
+      },
+      {
+        heading: "Where plumbers and HVAC companies should post",
+        paragraphs: [
+          "Start with YouTube, since people search it for exactly these problems and an answer recorded this year still works next year. Put the town in the description, along with your phone number and a link back to the post.",
+          "Post the same video to your Facebook page, and answer questions in local groups where the rules allow it. Use a portrait version for YouTube Shorts and Instagram. Then embed the video on the matching service page, so a visitor reading about water heaters can watch your answer next to the button that books the job.",
+        ],
+      },
+      {
+        heading: "HVAC and plumbing social media posts that are not filler",
+        paragraphs: [
+          "If your page is mostly holiday graphics, swap them for these. All of them can be pulled from a blog post or a job you did this week.",
+        ],
+        bullets: [
+          "A photo of a failed part with one line on what caused it.",
+          "A before and after with the time it took.",
+          "One tip from this week's video as a still image.",
+          "A weather post: \"Hard freeze on Thursday. Here is how to protect outside taps.\"",
+          "A straight answer to a question a customer asked, without naming them.",
+        ],
+      },
+      {
+        heading: "Keep the rest of the basics working",
+        paragraphs: [
+          "Video helps most when the basics are in place. Keep your Google Business Profile hours and service areas correct, ask for a review after every good job, and make sure the phone number on your site can be tapped. A great video that sends people to a dead contact form is a wasted one.",
+          "Give each video its own measure, too. Ask callers what they saw, and note it on the job. After two or three months you will know which topics bring in paid work, and those are the ones to repeat.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "What is the best marketing for a plumbing company?",
+        answer:
+          "For most small plumbing companies: an accurate Google Business Profile, steady reviews, and useful answers to common problems on your website and YouTube. Paid ads can add calls quickly, but they stop when the budget does.",
+      },
+      {
+        question: "What should a plumber post on social media?",
+        answer:
+          "Short answers to real questions, photos of failed parts, before and after shots, and timely weather warnings. Each post should help a homeowner do something or decide whether to call.",
+      },
+      {
+        question: "Do how-to videos cost plumbers business?",
+        answer:
+          "Rarely. Someone who can replace a flapper was probably not going to book you for it. The people who watch and decide the job is beyond them now know your name, and the bigger jobs are the ones they call about.",
+      },
+      {
+        question: "Do these ideas work for HVAC companies?",
+        answer:
+          "Yes, with more attention to season. Publish cooling topics in spring and heating topics in early fall, so they are live before demand peaks.",
+      },
+      {
+        question: "How many videos should a plumbing company make?",
+        answer:
+          "One a week is plenty. Start with the calls you get most often, make a video for each, and stop to check which ones callers mention before you make more.",
+      },
+    ],
+    distributionPlan: [],
+  },
+  {
+    slug: "video-marketing-for-healthcare",
+    title: "Video Marketing for Healthcare: A Guide for Clinics",
+    description:
+      "How clinics can turn patient FAQ posts into short patient education videos, with a script outline, a review step, and privacy points to check first.",
+    category: "Local Business",
+    heroImage: "/blog/blog-cover-video-marketing-for-healthcare.png",
+    heroImageAlt: "Cover reading: Patient FAQs, answered clearly on video. Video marketing for healthcare.",
+    publishedAt: "2026-12-19",
+    readTime: "8 min read",
+    heroEyebrow: "Healthcare",
+    heroTitle: "Video marketing for healthcare: turn patient FAQs into clear, short videos",
+    heroDescription:
+      "Patients have the same questions before almost every first visit. A one-minute video answers them calmly, at home, without putting a patient or a clinician on camera.",
+    primaryKeyword: "video marketing for healthcare",
+    keywordVariant: "patient education videos",
+    relatedPaths: [
+      "/convert-healthcare-blog-to-video",
+      "/blogs/video-marketing-for-small-business",
+      "/custom-branded-video-templates",
+      "/blogs/translate-blog-to-video-in-any-language",
+    ],
+    sections: [
+      {
+        heading: "What healthcare video marketing looks like for a small practice",
+        paragraphs: [
+          "Video marketing for healthcare means using short videos to help people understand a condition, a service or a visit before they book. Large hospital systems have production teams for this. A small clinic can do the most useful part with what it already has, which is the patient FAQ section of its blog.",
+          "The goal is modest. You are not trying to go viral. You want a nervous person who found your site at ten at night to understand what will happen on Tuesday, and to feel fine about booking.",
+        ],
+      },
+      {
+        heading: "Why patient education videos earn trust",
+        paragraphs: [
+          "Health information is hard to take in when you are worried. A wall of text asks a lot of someone in pain or looking after a sick child. A video can show one idea at a time, at a steady pace, and the patient can replay it or send it to whoever is driving them to the appointment.",
+          "It helps the front desk as well. If the same five questions come in by phone every day, a link to a clear answer saves time for both sides.",
+        ],
+      },
+      {
+        heading: "Seven patient FAQ videos to start with",
+        paragraphs: [
+          "These work because they explain process, not diagnosis. They are useful to almost every new patient and much easier to review than treatment claims.",
+        ],
+        bullets: [
+          "What to expect at your first physio visit: what you will be asked, what to wear, and how long it takes.",
+          "How to prepare for a blood test, following your own lab's instructions.",
+          "What to bring to a new patient appointment.",
+          "Urgent care, emergency room or a regular appointment: how to choose, with emergency symptoms listed first.",
+          "What happens during a dental cleaning.",
+          "How a referral works and how long each step usually takes.",
+          "How to use the patient portal to see results or ask for a refill.",
+        ],
+      },
+      {
+        heading: "A script outline that stays calm and accurate",
+        paragraphs: [
+          "Keep each video to one question and write it in plain language. If a twelve-year-old could not follow a sentence, rewrite it.",
+        ],
+        bullets: [
+          "Open with the question as patients ask it.",
+          "Give the answer in one or two sentences before any detail.",
+          "Walk through three to five steps, one per scene.",
+          "Say when to call the practice, and when to call emergency services instead.",
+          "Finish with how to book, and a note that the video is general information and not personal medical advice.",
+        ],
+      },
+      {
+        heading: "Privacy, claims and accessibility: check these first",
+        paragraphs: [
+          "This is where healthcare differs from every other local business. In the United States, using a patient's identifiable information in marketing generally requires their written authorization under HIPAA. That covers faces and names, and it can also cover a story specific enough for someone to recognize. Other countries have their own rules. What follows is a starting point and not legal advice, so ask your compliance lead.",
+        ],
+        bullets: [
+          "Never put patient information into a blog post, a script or any video tool, Blog2Video included. Work only from content that is already public or approved to be.",
+          "Have a clinician read the final script, not only the original post. Shortening a sentence can change what it means.",
+          "Avoid guarantees and outcome promises. Explain what a treatment involves and who to talk to about it.",
+          "Add accurate captions and keep a text version on the same page. The blog post already does that second job.",
+          "Put a review date on each topic, and update or remove the video when guidance changes.",
+        ],
+      },
+      {
+        heading: "Why we would avoid AI-generated footage here",
+        paragraphs: [
+          "A fake hospital corridor or an invented doctor is a poor way to ask for someone's trust. It can also be wrong in ways that matter, such as equipment that does not exist or a technique no clinician would use.",
+          "Blog2Video takes a different approach. You paste the link to your patient FAQ post, and it writes a script from your words, adds a natural-sounding voiceover, and builds scenes from your text, images and key points in a consistent template. It does not use AI-generated footage. You can correct any line before the video is final, which is exactly what the clinical review step needs.",
+        ],
+        ctaPath: "/convert-healthcare-blog-to-video",
+        ctaLabel: "Convert a healthcare post to video",
+      },
+      {
+        heading: "Where to use patient education videos",
+        paragraphs: [
+          "Your own website comes first. Put each video on the page it explains, above the text. Then add the link to booking confirmations and reminder messages, where it answers questions before they become phone calls.",
+          "YouTube is the next stop, with the question as the title. Facebook and Instagram suit shorter versions, especially for seasonal topics such as flu clinics or allergy season. If your waiting room has a screen, a captioned loop works there with the sound off.",
+          "If many of your patients speak another language, consider a translated video for the two or three most important topics. Have a fluent clinician or a qualified translator check it before it goes out.",
+        ],
+      },
+      {
+        heading: "What to measure",
+        paragraphs: [
+          "Look for fewer repeat questions at the front desk, fewer patients arriving unprepared, and more bookings from the pages that have a video. Those tell you more than views do.",
+          "Start with one video for your most common question. Run it through review, publish it, and ask your front desk after a month whether anything changed. If it did, do the next one.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How is video used in healthcare marketing?",
+        answer:
+          "The most common uses are patient education, explaining what happens at a visit, introducing clinicians, and sharing patient stories with written authorization. For small practices, short FAQ videos are usually the easiest place to start.",
+      },
+      {
+        question: "Do healthcare marketing videos need to follow HIPAA?",
+        answer:
+          "In the United States, yes, whenever a covered practice uses identifiable patient information. A general explainer with no patient details avoids most of that risk. Check with your compliance lead before you publish.",
+      },
+      {
+        question: "How long should a patient education video be?",
+        answer:
+          "One to two minutes for a single question. If the topic needs longer, split it into steps so patients can find the part they need.",
+      },
+      {
+        question: "Can we make healthcare videos without filming patients or staff?",
+        answer:
+          "Yes. A narrated explainer built from a patient FAQ post uses text, approved images and voiceover, so nobody has to appear on camera.",
+      },
+      {
+        question: "Should a clinician review AI-written scripts?",
+        answer:
+          "Always. Treat the script as a draft. A qualified person should approve the wording, the on-screen text and the images before anything is published.",
+      },
+    ],
+    distributionPlan: [],
+  },
+  {
+    slug: "construction-marketing-ideas",
+    title: "Construction Marketing Ideas: Videos That Win Quotes",
+    description:
+      "Construction and remodeling marketing ideas that reuse your project guides: pre-quote cost videos, timeline explainers, and a plan for open estimates.",
+    category: "Local Business",
+    heroImage: "/blog/blog-cover-construction-marketing-ideas.png",
+    heroImageAlt: "Cover reading: Send the video before the quote. Construction marketing ideas.",
+    publishedAt: "2026-12-19",
+    readTime: "8 min read",
+    heroEyebrow: "Construction & Remodeling",
+    heroTitle: "Construction marketing ideas: send the video before the quote",
+    heroDescription:
+      "Homeowners rarely choose a builder on price alone. They choose the one who explained the job. Here is how to do that on video, using guides you have already written.",
+    primaryKeyword: "construction marketing ideas",
+    keywordVariant: "construction company marketing",
+    relatedPaths: [
+      "/blogs/video-marketing-for-small-business",
+      "/blogs/plumbing-marketing-ideas",
+      "/custom-branded-video-templates",
+      "/url-to-video",
+    ],
+    sections: [
+      {
+        heading: "Start with the gap before the quote",
+        paragraphs: [
+          "Most lists of construction marketing ideas begin with a new website, yard signs and a logo on the truck. Those are fine. The idea we would try first is smaller: send every new lead a two-minute video that explains their type of project before you send a price.",
+          "Construction has a long, quiet gap between the first call and the signed contract. The homeowner is collecting estimates they do not fully understand, and the numbers do not match. Whoever explains why the numbers differ becomes the one they trust. A video does that explaining when you are on another site.",
+        ],
+      },
+      {
+        heading: "Turn \"cost of X\" posts into pre-quote videos",
+        paragraphs: [
+          "If you have a blog post about what a kitchen, deck or extension costs, you have your best video. It should not promise a figure. It should show what moves the figure, so your estimate makes sense when it arrives.",
+        ],
+        bullets: [
+          "Size and layout, and why moving plumbing or a load-bearing wall changes everything.",
+          "Materials, with an honest look at where spending more pays off and where it does not.",
+          "What sits behind the walls in older houses, and how you handle surprises.",
+          "Permits, inspections, design fees and waste removal, which cheaper quotes sometimes leave out.",
+          "How to compare two estimates line by line.",
+        ],
+      },
+      {
+        heading: "Six more construction videos worth making",
+        paragraphs: [
+          "Each of these answers something homeowners ask at nearly every site visit. If it is already a post on your site, it can be a video this week.",
+        ],
+        bullets: [
+          "How long does a kitchen remodel take? Show the stages, and explain that ordering materials often takes longer than the building work.",
+          "Do I need a permit for this? Keep it to the towns you work in, and link to the official page.",
+          "How to live at home during a remodel: dust, noise, water shutoffs and a temporary kitchen.",
+          "Questions to ask any contractor, including license, insurance, payment schedule and who will be on site.",
+          "What a change order is and how to avoid one.",
+          "A finished project in stages, from demolition to handover, using your own photos.",
+        ],
+      },
+      {
+        heading: "A follow-up plan for open estimates",
+        paragraphs: [
+          "This is where construction company marketing differs from a trade that lives on emergency calls. The lead already knows you. They are deciding. Give them something useful at each step instead of another \"just checking in\" message.",
+        ],
+        bullets: [
+          "Same day as the enquiry: the project guide video for their job type, with a note on what to have ready for the visit.",
+          "With the estimate: the cost video, so they read the number with the context beside it.",
+          "Three or four days later: the timeline video, with your next realistic start date.",
+          "A week after that: a finished project similar to theirs, and an offer to answer questions.",
+        ],
+      },
+      {
+        heading: "How to make them without a film crew",
+        paragraphs: [
+          "Drone footage and a professional crew are worth paying for on a showpiece project. For the explainers above, start from the written guide. Paste the link into Blog2Video and it writes the script, adds the voiceover, and builds scenes from your text, photos and key points.",
+          "Use photos from your own jobs. The tool does not use AI-generated footage, so you will not end up with scaffolding that defies gravity or a crew that never worked for you. In a business where people check your license and your references, showing work you did not do is a risk you do not need. Get the owner's permission before you show their home.",
+          "If you plan to make more than a few, set up a branded template with your colors and logo. A lead who gets three videos from you should see one company.",
+        ],
+        ctaPath: "/url-to-video",
+        ctaLabel: "Turn a project guide into a video",
+      },
+      {
+        heading: "Where else the videos earn their keep",
+        paragraphs: [
+          "Put each video on the service page it belongs to and on the original blog post. Upload it to YouTube with the town and the project type in the title, because \"kitchen remodel timeline in Austin\" is a search with far less competition than \"kitchen remodel\".",
+          "For social media, cut the idea down to one point. A portrait video on what hides behind old bathroom tile will hold attention better than a tour of your office. Send the permit and comparison videos to the architects, designers and real estate agents you work with, who can pass them on to clients.",
+        ],
+      },
+      {
+        heading: "Marketing ideas to pair with video",
+        paragraphs: [
+          "Video is one part of the mix. These basics support it and cost little beyond time.",
+        ],
+        bullets: [
+          "Ask for a review at handover, when the client is happiest, and ask them to name the type of project.",
+          "Take photos at the same angle at every stage. They feed your website, your videos and your Google Business Profile.",
+          "Write one page for each service in each main area you cover, with real projects on it.",
+          "Put a sign on site with a short web address that leads to that project's page.",
+          "Stay in touch with past clients once or twice a year. Referrals are still the best leads in the trade.",
+        ],
+      },
+      {
+        heading: "Measure quotes won, not views",
+        paragraphs: [
+          "Keep it simple. For the next twenty estimates, note which leads were sent videos and which were not, then compare how many signed and how long they took. Twenty is too few to prove anything, but it will show you whether to keep going.",
+          "Also listen to the site visit. If homeowners arrive already knowing why an older house costs more to open up, the video has done its job, and your visit can be about their project instead of the basics.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "How do I market my construction company?",
+        answer:
+          "Start with a clear website showing real projects, an accurate Google Business Profile and steady reviews. Then publish guides on cost, timeline and permits, and send them as videos to leads before and after you quote.",
+      },
+      {
+        question: "What videos should a construction company make?",
+        answer:
+          "A cost explainer, a project timeline, a guide to comparing estimates, and a few finished projects shown in stages. These answer the questions people have before they sign.",
+      },
+      {
+        question: "Should contractors publish prices?",
+        answer:
+          "You do not need to publish a fixed price. Explaining what raises and lowers the cost is more accurate, and it helps people understand your estimate when it arrives.",
+      },
+      {
+        question: "How long should a construction marketing video be?",
+        answer:
+          "About two minutes for a guide you send to leads, and under a minute for social media. Cover one question in each video.",
+      },
+      {
+        question: "Can I make construction videos from photos and text?",
+        answer:
+          "Yes. A project guide with your own site photos can become a narrated video without any filming. Get the homeowner's permission before you use pictures of their property.",
+      },
+    ],
+    distributionPlan: [],
+  },
   {
     slug: "how-to-convert-pdf-to-epub-and-epub-to-pdf-free",
     title: "How to Convert a PDF to EPUB (and EPUB to PDF) for Free: The Complete Guide",
