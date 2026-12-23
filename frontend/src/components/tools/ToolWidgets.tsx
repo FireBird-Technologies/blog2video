@@ -9,6 +9,21 @@ import { isPaidPlan } from "../../lib/plan";
 import { useLoginModal } from "../../contexts/LoginModalContext";
 import { CHROME_EXTENSION_URL } from "../../constants/chromeExtension";
 import {
+  ALOUD_WPM,
+  HARD_WORD_SYLLABLES,
+  HOOK_FORMULA_COUNT,
+  HOOK_PLATFORMS,
+  LONG_SENTENCE_WORDS,
+  READING_SPEEDS,
+  analyzeReadability,
+  countWords,
+  formatDuration,
+  generateHooks,
+  minReadLabel,
+  readingSeconds,
+  type HookPlatform,
+} from "../../lib/textTools";
+import {
   fetchToolQuotas,
   generateBookCover,
   generateThumbnailText,
@@ -2459,24 +2474,424 @@ function ChromeExtensionWidget() {
   );
 }
 
+// ─── Reading Time Calculator ─────────────────────────────────────────────────
+
+function ReadingTimeCalculatorInner() {
+  const [mode, setMode] = useState<"text" | "count">("text");
+  const [text, setText] = useState("");
+  const [countInput, setCountInput] = useState("1500");
+
+  const words = useMemo(() => {
+    if (mode === "text") return countWords(text);
+    const n = Number(countInput.replace(/[^\d]/g, ""));
+    return Number.isFinite(n) ? clamp(Math.round(n), 0, 10_000_000) : 0;
+  }, [mode, text, countInput]);
+
+  const label = minReadLabel(words);
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+      <div className="rounded-3xl border border-gray-200 bg-gray-50/70 p-6">
+        <div className="mb-4 inline-flex rounded-full border border-gray-200 bg-white p-1 text-sm">
+          {(["text", "count"] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => setMode(m)}
+              className={`rounded-full px-4 py-1.5 font-medium transition ${
+                mode === m ? "bg-purple-600 text-white" : "text-gray-600 hover:text-gray-900"
+              }`}
+            >
+              {m === "text" ? "Paste text" : "Enter word count"}
+            </button>
+          ))}
+        </div>
+        {mode === "text" ? (
+          <Field label="Your text" hint={`${formatNumber(words)} words`}>
+            <textarea
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              placeholder="Paste your blog post, newsletter or script here…"
+              className="min-h-[240px] w-full rounded-lg border border-gray-200 bg-white p-4 text-sm leading-6 text-gray-700 shadow-sm focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-200"
+            />
+          </Field>
+        ) : (
+          <Field label="Word count">
+            <input
+              inputMode="numeric"
+              value={countInput}
+              onChange={(event) => setCountInput(event.target.value)}
+              className={inputClassName()}
+            />
+          </Field>
+        )}
+        <p className="mt-4 text-xs leading-relaxed text-gray-400">
+          Silent reading uses 200, 238 and 300 words per minute. Reading aloud uses {ALOUD_WPM} words
+          per minute, the pace of most narrated video and podcasts.
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {READING_SPEEDS.map((speed) => (
+            <MetricCard
+              key={speed.key}
+              label={speed.label}
+              value={words ? formatDuration(readingSeconds(words, speed.wpm)) : "—"}
+              helper={`${speed.wpm} words per minute`}
+            />
+          ))}
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <MetricCard
+            label="Read aloud"
+            value={words ? formatDuration(readingSeconds(words, ALOUD_WPM)) : "—"}
+            helper="How long it runs as a video or podcast"
+          />
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-600">
+              Blog label
+            </p>
+            <p className="mt-3 text-3xl font-semibold text-gray-900">{label || "—"}</p>
+            {label ? (
+              <div className="mt-3">
+                <CopyButton value={label} />
+              </div>
+            ) : (
+              <p className="mt-2 text-sm text-gray-500">Average reader, rounded up</p>
+            )}
+          </div>
+        </div>
+        <div className="rounded-2xl border border-purple-100 bg-purple-50/60 p-5">
+          <p className="text-sm text-gray-600">
+            People who won't read it might still watch it. Turn the same post into a narrated video.
+          </p>
+          <div className="mt-4">
+            <Link
+              to="/blog-to-video"
+              className="inline-flex items-center rounded-full border border-purple-200 bg-white px-5 py-2.5 text-sm font-semibold text-purple-700 transition hover:bg-purple-100"
+            >
+              Turn your post into a video →
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ReadingTimeCalculatorWidget() {
+  return (
+    <ToolGate
+      toolName="Reading Time Calculator"
+      blurb="See how long your text takes to read silently and aloud, plus a ready-made “min read” label."
+    >
+      <ReadingTimeCalculatorInner />
+    </ToolGate>
+  );
+}
+
+// ─── Readability Checker ─────────────────────────────────────────────────────
+
+const READABILITY_SAMPLE =
+  "Readability formulas measure two things: how long your sentences are and how long your words are. Short sentences are easier to follow. Short words are easier to read. When a sentence keeps adding clauses, qualifications and parenthetical asides because the writer is trying to anticipate every possible objection before the reader has even had a chance to raise one, comprehension drops sharply.";
+
+const BAND_STYLES = {
+  good: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  ok: "border-amber-200 bg-amber-50 text-amber-700",
+  hard: "border-rose-200 bg-rose-50 text-rose-700",
+} as const;
+
+function ReadabilityCheckerInner() {
+  const [text, setText] = useState(READABILITY_SAMPLE);
+  const report = useMemo(() => analyzeReadability(text), [text]);
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+      <div className="rounded-3xl border border-gray-200 bg-gray-50/70 p-6">
+        <Field label="Your text" hint={`${formatNumber(report?.words ?? 0)} words`}>
+          <textarea
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            placeholder="Paste a post, email or script…"
+            className="min-h-[300px] w-full rounded-lg border border-gray-200 bg-white p-4 text-sm leading-6 text-gray-700 shadow-sm focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-200"
+          />
+        </Field>
+        <p className="mt-4 text-xs leading-relaxed text-gray-400">
+          Scored in your browser. Your text is never sent anywhere.
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        {report ? (
+          <>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-600">
+                  Flesch Reading Ease
+                </p>
+                <p className="mt-3 text-3xl font-semibold text-gray-900">
+                  {Math.round(report.readingEase)}
+                  <span className="text-base font-normal text-gray-400"> / 100</span>
+                </p>
+                <span
+                  className={`mt-3 inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${BAND_STYLES[report.band.tone]}`}
+                >
+                  {report.band.label}
+                </span>
+              </div>
+              <MetricCard
+                label="Grade level"
+                value={report.gradeLevel.toFixed(1)}
+                helper="Flesch-Kincaid. 8 or below reaches the widest audience."
+              />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <MetricCard label="Sentences" value={formatNumber(report.sentences)} />
+              <MetricCard
+                label="Words / sentence"
+                value={report.avgSentenceLength.toFixed(1)}
+              />
+              <MetricCard
+                label="Syllables / word"
+                value={report.avgSyllablesPerWord.toFixed(2)}
+              />
+            </div>
+            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+              <p className="text-sm font-semibold text-gray-900">
+                Long sentences ({report.longSentences.length})
+              </p>
+              <p className="mt-1 text-xs text-gray-500">
+                Over {LONG_SENTENCE_WORDS} words, longest first. Split these to raise your score.
+              </p>
+              {report.longSentences.length ? (
+                <ul className="mt-3 max-h-64 space-y-3 overflow-y-auto">
+                  {report.longSentences.map((s, i) => (
+                    <li key={i} className="rounded-xl bg-rose-50/60 p-3 text-sm leading-relaxed text-gray-700">
+                      <span className="mr-2 text-xs font-semibold text-rose-600">{s.words} words</span>
+                      {s.text}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-sm text-emerald-700">None. Nice work.</p>
+              )}
+            </div>
+            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+              <p className="text-sm font-semibold text-gray-900">
+                Hard words ({report.hardWords.length})
+              </p>
+              <p className="mt-1 text-xs text-gray-500">
+                {HARD_WORD_SYLLABLES} syllables or more. Swap for shorter words where the meaning holds.
+              </p>
+              {report.hardWords.length ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {report.hardWords.slice(0, 40).map((w) => (
+                    <span
+                      key={w.word}
+                      className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800"
+                    >
+                      {w.word}
+                      {w.count > 1 ? ` ×${w.count}` : ""}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-3 text-sm text-emerald-700">None.</p>
+              )}
+            </div>
+          </>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
+            Paste some text to see its readability score.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ReadabilityCheckerWidget() {
+  return (
+    <ToolGate
+      toolName="Readability Checker"
+      blurb="Get a Flesch Reading Ease score, grade level, and the sentences dragging your score down."
+    >
+      <ReadabilityCheckerInner />
+    </ToolGate>
+  );
+}
+
+// ─── Hook Generator ──────────────────────────────────────────────────────────
+
+function HookGeneratorInner() {
+  const [topic, setTopic] = useState("");
+  const [audience, setAudience] = useState("");
+  const [platform, setPlatform] = useState<HookPlatform>("short");
+  const [round, setRound] = useState(0);
+  const [submitted, setSubmitted] = useState<{ topic: string; audience: string } | null>(null);
+
+  const hooks = useMemo(
+    () => (submitted ? generateHooks(submitted.topic, submitted.audience, platform, round) : []),
+    [submitted, platform, round],
+  );
+  const canGenerate = topic.trim().length >= 2;
+
+  const generate = () => {
+    if (!canGenerate) return;
+    const same = submitted && submitted.topic === topic && submitted.audience === audience;
+    setSubmitted({ topic, audience });
+    setRound((r) => (same ? r + 1 : 0));
+  };
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="space-y-5 rounded-3xl border border-gray-200 bg-gray-50/70 p-6">
+        <Field label="Topic">
+          <input
+            value={topic}
+            onChange={(event) => setTopic(event.target.value)}
+            onKeyDown={(event) => event.key === "Enter" && generate()}
+            placeholder="e.g. growing a newsletter"
+            className={inputClassName()}
+          />
+        </Field>
+        <Field label="Who is it for?" hint="Optional">
+          <input
+            value={audience}
+            onChange={(event) => setAudience(event.target.value)}
+            onKeyDown={(event) => event.key === "Enter" && generate()}
+            placeholder="e.g. solo creators"
+            className={inputClassName()}
+          />
+        </Field>
+        <div>
+          <p className="mb-2 text-sm font-semibold text-gray-900">Format</p>
+          <div className="space-y-2">
+            {HOOK_PLATFORMS.map((p) => (
+              <button
+                key={p.key}
+                type="button"
+                onClick={() => setPlatform(p.key)}
+                className={`w-full rounded-xl border px-4 py-3 text-left transition ${
+                  platform === p.key
+                    ? "border-purple-400 bg-white ring-2 ring-purple-200"
+                    : "border-gray-200 bg-white hover:border-gray-300"
+                }`}
+              >
+                <span className="block text-sm font-semibold text-gray-900">{p.label}</span>
+                <span className="block text-xs text-gray-500">{p.helper}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={generate}
+          disabled={!canGenerate}
+          className="inline-flex h-11 w-full items-center justify-center rounded-full bg-purple-600 px-6 text-sm font-semibold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {submitted && submitted.topic === topic && submitted.audience === audience
+            ? "More hooks"
+            : "Generate hooks"}
+        </button>
+      </div>
+
+      <div>
+        {hooks.length ? (
+          <ul className="space-y-3">
+            {hooks.map((hook) => (
+              <li
+                key={hook.formula}
+                className="flex items-start justify-between gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm"
+              >
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-purple-600">
+                    {hook.formula}
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-gray-800">{hook.text}</p>
+                </div>
+                <CopyButton value={hook.text} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="flex h-full min-h-[240px] items-center justify-center rounded-2xl border border-dashed border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
+            Enter a topic to get {HOOK_FORMULA_COUNT} hooks, one for each formula.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function HookGeneratorWidget() {
+  return (
+    <ToolGate
+      toolName="Hook Generator"
+      blurb="Get opening lines for Shorts, YouTube or a blog intro, each built on a proven hook formula."
+    >
+      <HookGeneratorInner />
+    </ToolGate>
+  );
+}
+
+/** Wraps the browser-only tools that predate ToolGate so every widget asks for
+ *  sign-in before it works. */
+function Gated({ name, blurb, children }: { name: string; blurb: string; children: React.ReactNode }) {
+  return (
+    <ToolGate toolName={name} blurb={blurb}>
+      {children}
+    </ToolGate>
+  );
+}
+
 export function ToolWidget({ slug }: ToolWidgetProps) {
   switch (slug) {
     case "content-repurposing-calculator":
-      return <ContentRepurposingCalculator />;
+      return (
+        <Gated name="Content Repurposing Calculator" blurb="See how much content and time you can get from each post you already publish.">
+          <ContentRepurposingCalculator />
+        </Gated>
+      );
     case "medium-partner-program-earnings-calculator":
-      return <MediumCalculator />;
+      return (
+        <Gated name="Medium Earnings Calculator" blurb="Estimate what your stories could earn in the Medium Partner Program.">
+          <MediumCalculator />
+        </Gated>
+      );
     case "substack-revenue-calculator":
-      return <SubstackRevenueCalculator />;
+      return (
+        <Gated name="Substack Revenue Calculator" blurb="Model subscribers, paid conversion and churn to estimate your Substack revenue.">
+          <SubstackRevenueCalculator />
+        </Gated>
+      );
     case "substack-valuation-calculator":
       return <SubstackValuationTool />;
     case "markdown-to-medium-substack-formatter":
-      return <MarkdownFormatter />;
+      return (
+        <Gated name="Markdown Formatter" blurb="Clean up Markdown so it pastes neatly into Medium or Substack.">
+          <MarkdownFormatter />
+        </Gated>
+      );
     case "headline-analyzer":
-      return <HeadlineAnalyzer />;
+      return (
+        <Gated name="Headline Analyzer" blurb="Score your headline and see what to change to make it stronger.">
+          <HeadlineAnalyzer />
+        </Gated>
+      );
     case "seo-title-checker":
-      return <SeoTitleChecker />;
+      return (
+        <Gated name="SEO Title Checker" blurb="Check your title and meta description against Google’s pixel limits.">
+          <SeoTitleChecker />
+        </Gated>
+      );
     case "quote-card-generator":
-      return <QuoteCardGenerator />;
+      return (
+        <Gated name="Quote Card Generator" blurb="Turn a quote from your post into a shareable image.">
+          <QuoteCardGenerator />
+        </Gated>
+      );
     case "stock-visualizer":
       return <StockVisualizer />;
     case "video-script-generator":
@@ -2495,6 +2910,12 @@ export function ToolWidget({ slug }: ToolWidgetProps) {
       return <EbookConverter />;
     case "epub-to-pdf-converter":
       return <EbookConverter defaultDirection="epub-to-pdf" />;
+    case "reading-time-calculator":
+      return <ReadingTimeCalculatorWidget />;
+    case "readability-checker":
+      return <ReadabilityCheckerWidget />;
+    case "hook-generator":
+      return <HookGeneratorWidget />;
     case "wordpress-plugin":
       return <WordPressPluginWidget />;
     case "chrome-extension":

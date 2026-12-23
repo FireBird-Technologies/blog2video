@@ -9,9 +9,47 @@ These are lightweight, stateless single-shot generators (no Project row). They
 reuse the shared DSPy LM configured in app.dspy_modules.__init__ via
 ensure_dspy_configured(), same as every other generator module in this package.
 """
+import re
+
 import dspy
 
 from app.dspy_modules import ensure_dspy_configured
+
+
+def _as_list(value) -> list:
+    """Models sometimes return one comma/newline-separated string instead of a list."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [part for part in re.split(r"[\n,]+", value)]
+    return list(value)
+
+
+_LIST_MARKER = re.compile(r"^\s*(?:\d+[.)]|[-*•])\s*")
+
+
+def clean_thumbnail_options(raw, limit: int = 8) -> list[str]:
+    """Strip list numbering, quotes and trailing punctuation; drop blanks and
+    case-insensitive duplicates."""
+    out: list[str] = []
+    seen: set[str] = set()
+    for item in _as_list(raw):
+        text = _LIST_MARKER.sub("", str(item)).strip().strip('"\'“”‘’').strip()
+        text = text.rstrip(".!?,;:").strip()
+        if text and text.lower() not in seen:
+            seen.add(text.lower())
+            out.append(text)
+    return out[:limit]
+
+
+def clean_youtube_tags(raw, limit: int = 15) -> list[str]:
+    """YouTube tags: lowercase, no "#", no numbering, no blanks or duplicates."""
+    out: list[str] = []
+    for item in _as_list(raw):
+        tag = _LIST_MARKER.sub("", str(item)).strip().lstrip("#").strip().strip('"\'').lower()
+        if tag and tag not in out:
+            out.append(tag)
+    return out[:limit]
 
 
 # ─── Video Script Generator ──────────────────────────────────────────────────
@@ -118,9 +156,7 @@ class ThumbnailTextGenerator:
 
     async def generate(self, topic: str) -> dict:
         res = await self.predictor(topic=(topic or "").strip())
-        options = getattr(res, "options", None) or []
-        cleaned = [str(o).strip().strip('"').strip() for o in options if str(o).strip()]
-        return {"options": cleaned[:8]}
+        return {"options": clean_thumbnail_options(getattr(res, "options", None))}
 
 
 # ─── YouTube Description Generator ───────────────────────────────────────────
@@ -167,9 +203,7 @@ class YouTubeDescriptionGenerator:
 
     async def generate(self, topic: str) -> dict:
         res = await self.predictor(topic=(topic or "").strip())
-        tags = getattr(res, "tags", None) or []
-        cleaned_tags = [str(t).strip().lstrip("#").strip() for t in tags if str(t).strip()]
         return {
             "description": (getattr(res, "description", "") or "").strip(),
-            "tags": cleaned_tags[:15],
+            "tags": clean_youtube_tags(getattr(res, "tags", None)),
         }
