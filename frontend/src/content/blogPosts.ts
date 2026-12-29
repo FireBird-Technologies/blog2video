@@ -670,6 +670,14 @@ export const blogPosts: BlogPost[] = [
         ctaLabel: "Turn a PDF into a video with pdf2vid",
       },
       {
+        heading: "Or listen to it as an audiobook",
+        paragraphs: [
+          "The same structure problems show up when a PDF is read aloud: page numbers and running headers spoken on every page, and sentences cut at every page break. Magicreader cleans the PDF into chapters first, then turns it into a narrated audiobook with a painting on every page, which you can download as an EPUB, a PDF or an MP4.",
+        ],
+        ctaPath: "https://magicreader.io/blog/how-to-turn-a-pdf-into-an-audiobook",
+        ctaLabel: "Turn a PDF into an audiobook with Magicreader",
+      },
+      {
         heading: "The bottom line",
         paragraphs: [
           "The best way to convert a PDF to EPUB is with a tool that understands structure, not one that just copies text. You want real chapters, a working table of contents, and clean paragraphs. Try our free PDF to EPUB converter, and when you need to go the other way, the EPUB to PDF converter is free too.",
