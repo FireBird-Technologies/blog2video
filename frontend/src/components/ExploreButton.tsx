@@ -16,7 +16,7 @@ interface ExploreButtonProps {
   className?: string;
 }
 
-/** Dark night-sky pill with twinkling stars — sits next to "Sign in" in the navbar. */
+/** Dark night-sky pill with twinkling stars that opens Magicreader; sits next to "Sign in" in the navbar. */
 const ExploreButton = ({ href, onClick, className = "" }: ExploreButtonProps) => (
   <a
     href={href}
@@ -44,7 +44,7 @@ const ExploreButton = ({ href, onClick, className = "" }: ExploreButtonProps) =>
         }}
       />
     ))}
-    <span className="relative">Explore</span>
+    <span className="relative">Magic</span>
   </a>
 );
 

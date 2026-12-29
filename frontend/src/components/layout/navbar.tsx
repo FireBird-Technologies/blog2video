@@ -4,7 +4,7 @@ import { useAuth } from "../../hooks/useAuth";
 import DiscountBanner from "../DiscountBanner";
 import ChristmasBanner from "../ChristmasBanner";
 import ExploreButton from "../ExploreButton";
-import { notestackUrl } from "../../config/siblingSites";
+import { magicreaderUrl } from "../../config/siblingSites";
 import ChromeExtensionButton from "../ChromeExtensionButton";
 
 const Navbar = () => {
@@ -75,7 +75,7 @@ const Navbar = () => {
           <ChromeExtensionButton className="hidden sm:inline-flex" />
 
           {/* Explore (notestack.ai) */}
-          <ExploreButton href={notestackUrl("app_navbar")} className="text-sm px-3.5 py-1.5" />
+          <ExploreButton href={magicreaderUrl("app_navbar")} className="text-sm px-3.5 py-1.5" />
 
           {/* Usage */}
           <span className="hidden sm:block text-xs text-gray-400">

@@ -16,6 +16,7 @@
 export const PDF2VID_URL = "https://pdf2vid.com";
 export const BLOGHUB_URL = "https://bloghub.app";
 export const NOTESTACK_URL = "https://notestack.ai";
+export const MAGICREADER_URL = "https://magicreader.io";
 
 function withUtm(base: string, content: string, campaign: string): string {
   const params = new URLSearchParams({
@@ -38,4 +39,9 @@ export function bloghubUrl(content: string): string {
 
 export function notestackUrl(content: string): string {
   return withUtm(NOTESTACK_URL, content, "notestack");
+}
+
+/** magicreader.io: any document as an illustrated, narrated book. */
+export function magicreaderUrl(content: string): string {
+  return withUtm(MAGICREADER_URL, content, "magicreader");
 }
