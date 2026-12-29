@@ -25,7 +25,7 @@ import Seo from "../components/seo/Seo";
 import ExploreButton from "../components/ExploreButton";
 import ChromeExtensionButton from "../components/ChromeExtensionButton";
 import { useExtensionBrowser } from "../hooks/useExtensionBrowser";
-import { notestackUrl } from "../config/siblingSites";
+import { magicreaderUrl } from "../config/siblingSites";
 import { homepageSchema } from "../seo/schema";
 import {
   LITE_MONTHLY_PRICE,
@@ -621,7 +621,7 @@ export default function Landing() {
           </div>
           {/* Desktop: horizontal links + login */}
           <div className="hidden md:flex items-center gap-6">
-            <ExploreButton href={notestackUrl("landing_navbar")} className="text-sm px-4 py-1.5" />
+            <ExploreButton href={magicreaderUrl("landing_navbar")} className="text-sm px-4 py-1.5" />
             <ChromeExtensionButton className="!text-sm !py-1.5 !pl-2.5 !pr-3 -ml-3" />
             {navItems.map(({ href, label }) =>
               href.startsWith("#") ? (
@@ -652,7 +652,7 @@ export default function Landing() {
           </div>
           {/* Mobile: login + dropdown trigger */}
           <div className="relative md:hidden flex items-center gap-2">
-            <ExploreButton href={notestackUrl("landing_navbar")} className="whitespace-nowrap text-sm px-3 py-1.5" />
+            <ExploreButton href={magicreaderUrl("landing_navbar")} className="whitespace-nowrap text-sm px-3 py-1.5" />
             <button
               type="button"
               onClick={handleGenerateClick}

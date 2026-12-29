@@ -5,11 +5,11 @@ import { useAuth } from "../hooks/useAuth";
 import useJustLoggedIn from "../hooks/useJustLoggedIn";
 import { useOutOfVideosOffer } from "../hooks/useOutOfVideosOffer";
 import OutOfVideosOfferModal from "./OutOfVideosOfferModal";
-import { notestackUrl } from "../config/siblingSites";
+import { magicreaderUrl } from "../config/siblingSites";
 
 /**
  * Global watcher that pops a one-time "what's new" modal on login, announcing
- * the latest product updates. The CTA opens Notestack in a new tab.
+ * the latest product updates. The CTA opens Magicreader in a new tab.
  *
  * Shown on every real login (fresh sign-in / logout→login) but NOT on page reloads.
  * The `useJustLoggedIn` hook owns that distinction (and the reading/consuming of
@@ -23,18 +23,18 @@ import { notestackUrl } from "../config/siblingSites";
  * that should need to change.
  */
 const UPDATE = {
-  titleLines: ["Meet Notestack,", "research your own archive"],
-  intro: "Turn your blog, newsletter, site or PDFs into a research notebook you can question, with every answer cited to what you wrote.",
+  titleLines: ["Meet Magicreader,", "every page painted"],
+  intro: "Upload a PDF, DOCX or text file and read it as an illustrated book: every page painted, read aloud by a narrator, with its own music theme.",
   points: [
-    "Research notebooks built from your own writing",
-    "Slide decks generated from your posts",
-    "Mind maps of the topics you keep returning to",
-    "Two-host podcasts you can publish",
-    "Launch kits for every platform",
+    "A painting for every page, in one consistent style",
+    "Narrators with character, or your own cloned voice",
+    "Words that light up as they are read aloud",
+    "A music theme composed for each book",
+    "Download as EPUB, PDF or an MP4 film",
   ],
-  cta: "Explore →",
-  href: notestackUrl("whats_new_popup"),
-  ariaLabel: "What's new: Notestack",
+  cta: "Magic →",
+  href: magicreaderUrl("whats_new_popup"),
+  ariaLabel: "What's new: Magicreader",
 } as const;
 
 /** Star positions (percent of the modal), size in px, and twinkle delay in ms. */
