@@ -118,6 +118,18 @@
   .explore-star { animation: none; opacity: 0.7; }
 }
 
+/* ─── Van Gogh sky (VanGoghSky.tsx): turning swirls, twinkling stars ── */
+@keyframes vg-swirl { to { transform: rotate(360deg); } }
+@keyframes vg-twinkle {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.14); }
+}
+.vg-swirl   { transform-box: view-box; animation: vg-swirl 60s linear infinite; }
+.vg-twinkle { transform-box: view-box; animation: vg-twinkle 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .vg-swirl, .vg-twinkle { animation: none; }
+}
+
 /* ─── Thin scrollbar, no end arrows ─────────────────────────── */
 
 /* Firefox */
